@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roiaut - Simulador & Diagnóstico de ROI de Tráfego</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Cabeçalho Principal -->
+        <header class="app-header">
+            <div class="brand-line">
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </div>
+                    <h1>Roiaut <span>Simulator</span></h1>
+                </div>
+                <!-- Área Otimizada para Impressão da Agência (oculta na tela por padrão, editável) -->
+                <div class="agency-branding-display" id="branding-display">
+                    <img id="display-logo" src="" alt="Logo Agência" class="logo-placeholder-hidden">
+                    <div class="branding-text">
+                        <p class="agency-name-lbl" id="lbl-agency-name">Sua Agência</p>
+                        <p class="consultant-name-lbl" id="lbl-consultant-name">Consultor de Tráfego</p>
+                    </div>
+                </div>
+                <!-- Ações Globais -->
+                <div class="header-actions no-print">
+                    <button id="btn-toggle-settings" class="btn btn-secondary" title="Configurar Marca da Agência">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        Personalizar Marca
+                    </button>
+                    <button id="btn-export-pdf" class="btn btn-primary" title="Exportar Relatório PDF Otimizado">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Exportar Relatório
+                    </button>
+                </div>
+            </div>
+
+            <!-- Painel de Configuração de Marca da Agência (Dropdown/Collapsible) -->
+            <div id="agency-settings-panel" class="settings-panel glass no-print hidden">
+                <h3>Configurações de Marca da Agência</h3>
+                <p class="panel-desc">Estes dados aparecerão no relatório impresso em PDF para o cliente.</p>
+                <div class="settings-grid">
+                    <div class="settings-group">
+                        <label for="cfg-agency-name">Nome da Agência</label>
+                        <input type="text" id="cfg-agency-name" class="form-control" placeholder="Ex: Agência TrafeGO">
+                    </div>
+                    <div class="settings-group">
+                        <label for="cfg-consultant-name">Nome do Consultor</label>
+                        <input type="text" id="cfg-consultant-name" class="form-control" placeholder="Ex: Lucas B.">
+                    </div>
+                    <div class="settings-group">
+                        <label for="cfg-logo-url">URL da Logomarca (PNG/JPG)</label>
+                        <input type="url" id="cfg-logo-url" class="form-control" placeholder="https://exemplo.com/logo.png">
+                    </div>
+                </div>
+                <div class="settings-actions">
+                    <button id="btn-save-branding" class="btn btn-primary btn-sm">Salvar Alterações</button>
+                </div>
+            </div>
+
+            <!-- Abas dos Nichos de Negócio -->
+            <div class="niche-tabs no-print" id="niche-tabs">
+                <button class="tab-btn active" data-niche="ecommerce">
+                    <span class="tab-icon">🛒</span> E-commerce
+                </button>
+                <button class="tab-btn" data-niche="infoproduct">
+                    <span class="tab-icon">🎓</span> Infoproduto
+                </button>
+                <button class="tab-btn" data-niche="localbiz">
+                    <span class="tab-icon">📍</span> Negócio Local
+                </button>
+                <button class="tab-btn" data-niche="clinic">
+                    <span class="tab-icon">🏥</span> Clínica
+                </button>
+            </div>
+        </header>
+
+        <!-- Container de Trabalho Principal -->
+        <main class="simulator-workspace">
+            <!-- 1. Coluna de Controles (Inputs / Sliders) -->
+            <section class="workspace-panel inputs-panel glass no-print">
+                <div class="panel-header">
+                    <h2>Configuração da Campanha</h2>
+                    <p class="panel-subtitle">Ajuste os valores para ver os resultados calculados instantaneamente.</p>
+                </div>
+                
+                <!-- Os inputs de sliders serão inseridos dinamicamente aqui baseados no nicho ativo -->
+                <div class="sliders-scroll-container" id="sliders-container"></div>
+
+                <div class="panel-actions-footer">
+                    <button id="btn-reset-simulation" class="btn btn-secondary" title="Resetar valores do nicho para os padrões de mercado">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+                        Restaurar Padrões do Nicho
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2. Coluna de Resultados (Visualizações, Semáforo e Diagnóstico) -->
+            <section class="workspace-panel results-panel glass">
+                <!-- Cabeçalho para Relatório Impresso (Sempre visível no PDF, oculto na tela por padrão) -->
+                <div class="print-report-header">
+                    <h2>Relatório de Viabilidade & Escala de Tráfego Pago</h2>
+                    <div class="print-meta">
+                        <p><strong>Nicho Analisado:</strong> <span id="print-niche-name">E-commerce</span></p>
+                        <p><strong>Data da Simulação:</strong> <span id="print-date">17/06/2026</span></p>
+                    </div>
+                </div>
+
+                <div class="results-scroll-container">
+                    <!-- Cards de Resumo Rápido (KPIs com Semáforo) -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card" id="card-roas">
+                            <span class="kpi-label">ROAS da Operação</span>
+                            <div class="kpi-value-area">
+                                <span class="kpi-value" id="kpi-roas-val">0.00</span>
+                                <span class="semaphore-indicator" id="roas-semaphore"></span>
+                            </div>
+                            <span class="kpi-sub" id="roas-status-lbl">Inviável</span>
+                        </div>
+
+                        <div class="kpi-card" id="card-roi">
+                            <span class="kpi-label">ROI Líquido Estimado</span>
+                            <div class="kpi-value-area">
+                                <span class="kpi-value" id="kpi-roi-val">0%</span>
+                                <span class="semaphore-indicator" id="roi-semaphore"></span>
+                            </div>
+                            <span class="kpi-sub" id="roi-status-lbl">Retorno Negativo</span>
+                        </div>
+
+                        <div class="kpi-card">
+                            <span class="kpi-label">Faturamento Projetado</span>
+                            <span class="kpi-value highlight-cyan" id="kpi-revenue-val">R$ 0,00</span>
+                            <span class="kpi-sub">Receita Bruta Total</span>
+                        </div>
+
+                        <div class="kpi-card">
+                            <span class="kpi-label">Lucro Líquido Estimado</span>
+                            <span class="kpi-value highlight-green" id="kpi-profit-val">R$ 0,00</span>
+                            <span class="kpi-sub">Deduzindo custos e anúncios</span>
+                        </div>
+                    </div>
+
+                    <!-- Representação Gráfica do Funil Comercial -->
+                    <div class="funnel-container">
+                        <h3>Funil de Vendas Projetado</h3>
+                        <div class="funnel-graphic" id="funnel-graphic">
+                            <!-- Injetado dinamicamente via JS com alturas e dados reais -->
+                        </div>
+                    </div>
+
+                    <!-- Simulador de Escala Realista (Diminishing Returns) -->
+                    <div class="scale-container">
+                        <h3>Projeção de Escala (Simulador Realista)</h3>
+                        <p class="scale-desc">Calculado aplicando a lei dos retornos decrescentes (aumento do CPC e queda na conversão à medida que o investimento aumenta).</p>
+                        
+                        <div class="table-responsive">
+                            <table class="scale-table">
+                                <thead>
+                                    <tr>
+                                        <th>Cenário</th>
+                                        <th>Investimento</th>
+                                        <th>Cliques</th>
+                                        <th id="scale-th-middle">Leads</th>
+                                        <th>Vendas</th>
+                                        <th>ROAS/ROI</th>
+                                        <th>Lucro Projetado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="scale-table-body">
+                                    <!-- Preenchido dinamicamente via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Diagnóstico de IA Heurístico -->
+                    <div class="diagnostic-container">
+                        <div class="diagnostic-header">
+                            <div class="ai-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/><circle cx="12" cy="12" r="4"/></svg>
+                                Diagnóstico Inteligente do Funil
+                            </div>
+                            <span class="ai-status">Análise em Tempo Real</span>
+                        </div>
+                        <div class="diagnostic-body" id="ai-diagnostic-text">
+                            <!-- Injetado dinamicamente via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Rodapé da Aplicação -->
+        <footer class="app-footer no-print">
+            <p>Roiaut &copy; 2026. Desenvolvido para agências de alta performance. Uso comercial licenciado.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

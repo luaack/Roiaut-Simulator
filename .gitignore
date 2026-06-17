@@ -1,0 +1,23 @@
+# Pastas do Sistema Antigravity / Gemini Agent
+.gemini/
+brain/
+scratch/
+task.md
+implementation_plan.md
+walkthrough.md
+
+# Sistema Operacional
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Editor / IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

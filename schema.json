@@ -1,0 +1,201 @@
+{
+  "id": "tool-config-ferramenta",
+  "name": "Ferramenta de Configuração",
+  "description": "Ferramenta para criação e edição de configurações de ferramentas do sistema.",
+  "fields": [
+    {
+      "id": "identificador",
+      "name": "Identificador da Ferramenta",
+      "type": "text",
+      "required": true,
+      "placeholder": "Ex: minha-nova-ferramenta",
+      "helper_text": "Deve ser único no sistema, usar apenas letras minúsculas, números e hífens.",
+      "validation": {
+        "pattern": "^[a-z0-9-]+$"
+      }
+    },
+    {
+      "id": "nome",
+      "name": "Nome de Exibição",
+      "type": "text",
+      "required": true,
+      "placeholder": "Ex: Minha Nova Ferramenta",
+      "helper_text": "Nome amigável da ferramenta que será exibido aos usuários."
+    },
+    {
+      "id": "descricao",
+      "name": "Descrição da Ferramenta",
+      "type": "textarea",
+      "required": false,
+      "placeholder": "Descreva o que a ferramenta faz...",
+      "helper_text": "Uma breve descrição sobre a finalidade da ferramenta."
+    },
+    {
+      "id": "categoria",
+      "name": "Categoria",
+      "type": "select",
+      "required": true,
+      "options": [
+        {"label": "Automação", "value": "automacao"},
+        {"label": "Utilidades", "value": "utilidades"},
+        {"label": "Relatórios", "value": "relatorios"}
+      ]
+    },
+    {
+      "id": "status",
+      "name": "Status Inicial",
+      "type": "radio",
+      "required": true,
+      "options": [
+        {"label": "Ativo", "value": "ativo"},
+        {"label": "Inativo", "value": "inativo"}
+      ],
+      "default": "ativo"
+    },
+    {
+      "id": "tags",
+      "name": "Tags da Ferramenta",
+      "type": "multi-select",
+      "required": false,
+      "options": [
+        {"label": "Integração", "value": "integracao"},
+        {"label": "API", "value": "api"},
+        {"label": "UI", "value": "ui"}
+      ]
+    },
+    {
+      "id": "configuracoes_avancadas",
+      "name": "Configurações Avançadas",
+      "type": "checkbox",
+      "required": false,
+      "default": false
+    },
+    {
+      "id": "url_webhook",
+      "name": "URL de Webhook",
+      "type": "text",
+      "required": false,
+      "placeholder": "https://api.exemplo.com/webhook",
+      "helper_text": "URL opcional para envio de webhooks de execução.",
+      "conditions": [
+        {
+          "field": "configuracoes_avancadas",
+          "operator": "equals",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "limite_execucoes",
+      "name": "Limite Diário de Execuções",
+      "type": "number",
+      "required": false,
+      "placeholder": "1000",
+      "helper_text": "Limite de execuções permitidas por dia (em branco para ilimitado).",
+      "conditions": [
+        {
+          "field": "configuracoes_avancadas",
+          "operator": "equals",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "tipo_autenticacao",
+      "name": "Tipo de Autenticação",
+      "type": "select",
+      "required": false,
+      "options": [
+        {"label": "Sem Autenticação", "value": "none"},
+        {"label": "API Key", "value": "apikey"},
+        {"label": "OAuth2", "value": "oauth2"}
+      ],
+      "default": "none",
+      "conditions": [
+        {
+          "field": "configuracoes_avancadas",
+          "operator": "equals",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "api_key",
+      "name": "API Key",
+      "type": "password",
+      "required": true,
+      "placeholder": "Insira sua API Key",
+      "helper_text": "Chave de acesso para a API da ferramenta.",
+      "conditions": [
+        {
+          "field": "configuracoes_avancadas",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "field": "tipo_autenticacao",
+          "operator": "equals",
+          "value": "apikey"
+        }
+      ]
+    },
+    {
+      "id": "oauth_client_id",
+      "name": "Client ID",
+      "type": "text",
+      "required": true,
+      "placeholder": "Client ID do OAuth2",
+      "conditions": [
+        {
+          "field": "configuracoes_avancadas",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "field": "tipo_autenticacao",
+          "operator": "equals",
+          "value": "oauth2"
+        }
+      ]
+    },
+    {
+      "id": "oauth_client_secret",
+      "name": "Client Secret",
+      "type": "password",
+      "required": true,
+      "placeholder": "Client Secret do OAuth2",
+      "conditions": [
+        {
+          "field": "configuracoes_avancadas",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "field": "tipo_autenticacao",
+          "operator": "equals",
+          "value": "oauth2"
+        }
+      ]
+    },
+    {
+      "id": "tempo_espera",
+      "name": "Tempo de Espera (Timeout)",
+      "type": "number",
+      "required": false,
+      "placeholder": "30",
+      "helper_text": "Tempo limite para resposta da ferramenta em segundos.",
+      "default": 30,
+      "validation": {
+        "min": 5,
+        "max": 120
+      },
+      "conditions": [
+        {
+          "field": "configuracoes_avancadas",
+          "operator": "equals",
+          "value": true
+        }
+      ]
+    }
+  ]
+}
