@@ -93,18 +93,62 @@ document.addEventListener('DOMContentLoaded', () => {
     const printDate = document.getElementById('print-date');
     const btnExportPdf = document.getElementById('btn-export-pdf');
 
+    // Seletores Mobile
+    const mobileTabBtns = document.querySelectorAll('.mobile-tab-btn');
+    const mobileStickyFooter = document.getElementById('mobile-sticky-footer');
+    const btnMobileGoReport = document.getElementById('btn-mobile-go-report');
+    const simulatorWorkspace = document.getElementById('simulator-workspace');
+    const mobileSummaryRoas = document.getElementById('mobile-summary-roas');
+    const mobileSummaryProfit = document.getElementById('mobile-summary-profit');
+
     // --- INICIALIZAÇÃO ---
     function init() {
         loadBrandingFromStorage();
         loadNiche(currentNiche);
         
-        // Listeners de Abas
+        // Inicializa visualização mobile padrão (inputs)
+        if (simulatorWorkspace) {
+            simulatorWorkspace.classList.add('show-inputs');
+        }
+
+        // Listeners de alternância de abas mobile
+        mobileTabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                mobileTabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const view = btn.getAttribute('data-view');
+                
+                if (view === 'inputs') {
+                    simulatorWorkspace.className = 'simulator-workspace show-inputs';
+                    mobileStickyFooter.classList.remove('hidden');
+                } else {
+                    simulatorWorkspace.className = 'simulator-workspace show-results';
+                    mobileStickyFooter.classList.add('hidden');
+                }
+            });
+        });
+
+        // Botão "Ver Relatório" no rodapé flutuante mobile
+        if (btnMobileGoReport) {
+            btnMobileGoReport.addEventListener('click', () => {
+                const reportTabBtn = document.querySelector('.mobile-tab-btn[data-view="results"]');
+                if (reportTabBtn) reportTabBtn.click();
+            });
+        }
+
+        // Listeners de Abas de Nicho
         nicheTabsContainer.querySelectorAll('.tab-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 nicheTabsContainer.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 currentNiche = btn.getAttribute('data-niche');
                 loadNiche(currentNiche);
+                
+                // Força visualização voltar para inputs no mobile ao trocar de nicho
+                const inputsTabBtn = document.querySelector('.mobile-tab-btn[data-view="inputs"]');
+                if (inputsTabBtn && window.innerWidth <= 1024) {
+                    inputsTabBtn.click();
+                }
             });
         });
 
@@ -428,6 +472,10 @@ document.addEventListener('DOMContentLoaded', () => {
             roiStatusLbl.textContent = 'Excelente Retorno';
             roiStatusLbl.style.color = 'var(--emerald)';
         }
+
+        // Atualiza resumo no rodapé mobile
+        if (mobileSummaryRoas) mobileSummaryRoas.textContent = res.roas.toFixed(2);
+        if (mobileSummaryProfit) mobileSummaryProfit.textContent = formatCurrency(res.profit);
     }
 
     // --- COMPUTAÇÃO DO FUNIL COMERCIAL VISUAL ---

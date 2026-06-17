@@ -80,11 +80,22 @@
                 </button>
             </div>
         </header>
+        <!-- Seletor de Abas de Visualização Exclusivo para Mobile -->
+        <div class="mobile-view-tabs no-print" id="mobile-view-tabs">
+            <button class="mobile-tab-btn active" data-view="inputs">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                Ajustar Métricas
+            </button>
+            <button class="mobile-tab-btn" data-view="results">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                Ver Resultados
+            </button>
+        </div>
 
         <!-- Container de Trabalho Principal -->
-        <main class="simulator-workspace">
+        <main class="simulator-workspace" id="simulator-workspace">
             <!-- 1. Coluna de Controles (Inputs / Sliders) -->
-            <section class="workspace-panel inputs-panel glass no-print">
+            <section class="workspace-panel inputs-panel glass no-print" id="inputs-panel">
                 <div class="panel-header">
                     <h2>Configuração da Campanha</h2>
                     <p class="panel-subtitle">Ajuste os valores para ver os resultados calculados instantaneamente.</p>
@@ -102,7 +113,7 @@
             </section>
 
             <!-- 2. Coluna de Resultados (Visualizações, Semáforo e Diagnóstico) -->
-            <section class="workspace-panel results-panel glass">
+            <section class="workspace-panel results-panel glass" id="results-panel">
                 <!-- Cabeçalho para Relatório Impresso (Sempre visível no PDF, oculto na tela por padrão) -->
                 <div class="print-report-header">
                     <h2>Relatório de Viabilidade & Escala de Tráfego Pago</h2>
@@ -200,6 +211,21 @@
         <footer class="app-footer no-print">
             <p>Roiaut &copy; 2026. Desenvolvido para agências de alta performance. Uso comercial licenciado.</p>
         </footer>
+
+        <!-- Barra Flutuante de Resumo (Mobile Sticky Footer) -->
+        <div class="mobile-sticky-footer no-print" id="mobile-sticky-footer">
+            <div class="footer-summary-item">
+                <span class="summary-label">ROAS</span>
+                <span class="summary-val highlight-cyan" id="mobile-summary-roas">0.00</span>
+            </div>
+            <div class="footer-summary-item">
+                <span class="summary-label">LUCRO</span>
+                <span class="summary-val highlight-green" id="mobile-summary-profit">R$ 0,00</span>
+            </div>
+            <button class="btn btn-primary btn-sm" id="btn-mobile-go-report">
+                Ver Relatório ➔
+            </button>
+        </div>
     </div>
 
     <script src="app.js"></script>
